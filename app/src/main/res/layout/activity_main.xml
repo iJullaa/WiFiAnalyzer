@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout główny aplikacji WiFi Analyzer, zawierający informacje o aktualnym połączeniu Wi-Fi, zeskanowane sieci i historię pomiarów -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <!-- Główny układ zawartości, używający ConstraintLayout dla elastycznego rozmieszczenia elementów -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="16dp">
+
+    <!-- Karta z informacjami o aktualnym połączeniu Wi-Fi -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardCurrentConnection"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="?attr/actionBarSize"
+        android:layout_marginBottom="8dp"
+        app:cardElevation="2dp"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Tytuł sekcji. -->
+            <TextView
+                android:id="@+id/tvTitleCurrent"
+                style="@style/TextAppearance.MaterialComponents.Headline6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aktualne Połączenie"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Nazwa sieci (SSID): etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvSsidLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="SSID: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTitleCurrent" />
+            <TextView
+                android:id="@+id/tvSsid"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvSsidLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvSsidLabel"
+                tools:text="MojaSiecWiFi" />
+
+            <!-- Siła sygnału (RSSI): etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvRssiLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="RSSI: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSsidLabel" />
+            <TextView
+                android:id="@+id/tvRssi"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvRssiLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvRssiLabel"
+                tools:text="-55 dBm" />
+
+            <!-- Prędkość połączenia: etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvLinkSpeedLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Link Speed: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRssiLabel" />
+            <TextView
+                android:id="@+id/tvLinkSpeed"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvLinkSpeedLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvLinkSpeedLabel"
+                tools:text="72 Mbps" />
+
+            <!-- Częstotliwość: etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvFrequencyLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Frequency: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvLinkSpeedLabel" />
+            <TextView
+                android:id="@+id/tvFrequency"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvFrequencyLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvFrequencyLabel"
+                tools:text="2412 MHz" />
+
+            <!-- Estymowana odległość: etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvDistanceLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Est. Odległość: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvFrequencyLabel" />
+            <TextView
+                android:id="@+id/tvDistance"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvDistanceLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvDistanceLabel"
+                tools:text="5.2 m" />
+
+            <!-- Średnie RSSI: etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvAvgRssiLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Średnie RSSI (ost. 5): "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvDistanceLabel" />
+            <TextView
+                android:id="@+id/tvAvgRssi"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvAvgRssiLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvAvgRssiLabel"
+                tools:text="-58.5 dBm" />
+
+            <!-- Minimalne RSSI: etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvMinRssiLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Min RSSI: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAvgRssiLabel" />
+            <TextView
+                android:id="@+id/tvMinRssi"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvMinRssiLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvMinRssiLabel"
+                tools:text="-65 dBm" />
+
+            <!-- Maksymalne RSSI: etykieta i wartość. -->
+            <TextView
+                android:id="@+id/tvMaxRssiLabel"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Max RSSI: "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvMinRssiLabel" />
+            <TextView
+                android:id="@+id/tvMaxRssi"
+                style="@style/TextAppearance.MaterialComponents.Body1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvMaxRssiLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvMaxRssiLabel"
+                tools:text="-50 dBm" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Przycisk do ręcznego zapisu pomiaru do historii. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRefresh"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Odśwież Aktywne (Dodaj do Historii)"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardCurrentConnection" />
+
+    <!-- Tytuł sekcji dla listy zeskanowanych sieci. -->
+    <TextView
+        android:id="@+id/tvTitleScannedNetworks"
+        style="@style/TextAppearance.MaterialComponents.Subtitle1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Zeskanowane Sieci (Automatycznie)"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnRefresh" />
+
+    <!-- Lista (RecyclerView) do wyświetlania zeskanowanych sieci. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvScannedNetworks"
+        android:layout_width="0dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitleScannedNetworks"
+        tools:listitem="@layout/item_scanned_network" />
+
+    <!-- Komunikat wyświetlany, gdy lista zeskanowanych sieci jest pusta. -->
+    <TextView
+        android:id="@+id/tvEmptyScannedMessage"
+        style="@style/TextAppearance.MaterialComponents.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Brak zeskanowanych sieci."
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/rvScannedNetworks"
+        app:layout_constraintEnd_toEndOf="@id/rvScannedNetworks"
+        app:layout_constraintStart_toStartOf="@id/rvScannedNetworks"
+        app:layout_constraintTop_toTopOf="@id/rvScannedNetworks" />
+
+    <!-- Tytuł sekcji dla historii pomiarów. -->
+    <TextView
+        android:id="@+id/tvTitleHistory"
+        style="@style/TextAppearance.MaterialComponents.Subtitle1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Historia Wszystkich Odczytów"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rvScannedNetworks" />
+
+    <!-- Lista (RecyclerView) do wyświetlania historii pomiarów. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvHistory"
+        android:layout_width="0dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitleHistory"
+        tools:listitem="@layout/item_wifi_history" />
+
+    <!-- Komunikat wyświetlany, gdy historia jest pusta. -->
+    <TextView
+        android:id="@+id/tvEmptyHistoryMessage"
+        style="@style/TextAppearance.MaterialComponents.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Brak zapisanej historii pomiarów."
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/rvHistory"
+        app:layout_constraintEnd_toEndOf="@id/rvHistory"
+        app:layout_constraintStart_toStartOf="@id/rvHistory"
+        app:layout_constraintTop_toTopOf="@id/rvHistory" />
+
+    <!-- Wykres liniowy siły sygnału (RSSI). -->
+    <com.github.mikephil.charting.charts.LineChart
+        android:id="@+id/lineChartRssi"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+    android:layout_marginTop="12dp"
+    android:layout_marginBottom="8dp"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/rvHistory"
+    app:layout_constraintBottom_toTopOf="@id/btnClearHistory"/>
+
+    <!-- Przycisk do czyszczenia całej historii pomiarów. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnClearHistory"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Wyczyść Historię"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>

@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">WiFiAnalyzer</string>
+
+    <string name="current_connection_ssid">%1$s</string>
+    <string name="current_connection_rssi">%1$d dBm</string>
+    <string name="current_connection_link_speed">%1$d Mbps</string>
+    <string name="current_connection_frequency">%1$d MHz</string>
+    <string name="current_connection_distance">%1$s m</string>
+    <string name="current_connection_distance_na">N/A</string>
+    <string name="current_connection_avg_rssi">%1$.1f dBm</string>
+    <string name="current_connection_avg_rssi_na">N/A</string>
+    <string name="current_connection_min_rssi">%1$d dBm</string>
+    <string name="current_connection_min_rssi_na">N/A</string>
+    <string name="current_connection_max_rssi">%1$d dBm</string>
+    <string name="current_connection_max_rssi_na">N/A</string>
+
+    <string name="label_ssid_default">SSID: Brak połączenia</string>
+    <string name="label_rssi_default">RSSI: N/A</string>
+    <string name="label_link_speed_default">Link Speed: N/A</string>
+    <string name="label_frequency_default">Frequency: N/A</string>
+
+    <string name="permission_granted_location">Przyznano uprawnienia lokalizacji.</string>
+    <string name="rationale_location_permission">Potrzebujemy dostępu do lokalizacji, aby skanować sieci WiFi.</string>
+    <string name="history_cleared">Historia wyczyszczona</string>
+
+    <string name="enable_location_service_title">Włącz usługę lokalizacji</string>
+    <string name="enable_location_service_message">Aby aplikacja mogła automatycznie skanować sieci WiFi, usługa lokalizacji musi być włączona. Czy chcesz teraz przejść do ustawień?</string>
+    <string name="settings_button">Ustawienia</string>
+    <string name="cancel_button">Anuluj</string>
+    <string name="location_service_disabled_message">Bez włączonej usługi lokalizacji automatyczne skanowanie nie będzie działać.</string>
+
+    <string name="chart_rssi_label">RSSI: %1$s</string>
+    <string name="chart_rssi_label_na">RSSI: N/A</string>
+
+    <string name="scanned_network_distance">%1$s m</string>
+    <string name="scanned_network_distance_na">N/A</string>
+    <string name="scanned_network_rssi">%1$d dBm</string>
+    <string name="scanned_network_avg_rssi">(Avg: %1$s dBm)</string>
+    <string name="scanned_network_details_format">RSSI: %1$s %2$s, Freq: %3$sMHz, Dist: %4$s</string>
+    <string name="scanned_network_content_description">Sieć: %1$s, Szczegóły: %2$s</string>
+
+    <string name="hidden_ssid">Hidden SSID</string>
+    <string name="unknown_ssid">Unknown SSID</string>
+
+</resources>

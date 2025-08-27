@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.wifianalyzer">
+    <!--
+        Poniżej zdefiniowano uprawnienia (permissions) wymagane do poprawnego działania aplikacji
+        do analizy sieci Wi-Fi. Każde z nich pełni specyficzną rolę:
+
+        - ACCESS_WIFI_STATE: Odczytuje informacje o aktualnym połączeniu Wi-Fi (SSID, RSSI, itp.).
+        - ACCESS_NETWORK_STATE: Sprawdza ogólny stan połączenia sieciowego urządzenia.
+        - ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION: Kluczowe uprawnienia, które od Androida 6.0
+          są WYMAGANE do skanowania w poszukiwaniu sieci Wi-Fi w otoczeniu.
+        - CHANGE_WIFI_STATE: Pozwala aplikacji na aktywne inicjowanie skanowania sieci.
+        - INTERNET: Standardowe uprawnienie do komunikacji z internetem, często dodawane
+          dla przyszłych funkcjonalności.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WiFiAnalyzer"
+    tools:targetApi="31">
+    <activity
+        android:name=".MainActivity"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+</application>
+
+</manifest>

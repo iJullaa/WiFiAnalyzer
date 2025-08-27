@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="?android:attr/selectableItemBackground">
+
+    <TextView
+        android:id="@+id/tvScannedSsid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="InnaSiecWiFi"
+        android:textStyle="bold"/>
+    <TextView
+        android:id="@+id/tvScannedDetails"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="RSSI: -70dBm, Freq: 5200MHz, Dist: 10.1m"/>
+</LinearLayout>
